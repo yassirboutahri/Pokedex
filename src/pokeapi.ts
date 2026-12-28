@@ -39,7 +39,11 @@ export class PokeAPI {
     
     async fetchLocation(locationName: string): Promise<Location>{
 
-        const url = `${PokeAPI.baseURL}/location-area${locationName}`;
+        const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    
+        if(this.cache.get(locationName) !== undefined){
+          return this.cache.get(locationName) as Location;
+        }
         
         try {
             const resp = await fetch(url);
@@ -49,6 +53,7 @@ export class PokeAPI {
             }
             
             const location:Location = await resp.json();
+            this.cache.add(locationName, location)
             return location;
         }catch(e){
             throw new Error(`Error fetching location: '${locationName}': ${(e as Error)}`)

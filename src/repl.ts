@@ -23,6 +23,7 @@ export async function startREPL(state: State){
       }
 
       const commandName = arrOfWords[0]
+      const args = arrOfWords.slice(1)
       const commands = getCommand()
       const cmd = commands[commandName]
       
@@ -33,7 +34,7 @@ export async function startREPL(state: State){
       }
     
     try {
-      await cmd.callback(state)
+      await cmd.callback(state, ...args)
     } catch (e) {
       console.log((e as Error).message)
     }

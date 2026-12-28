@@ -1,4 +1,3 @@
-import { stat } from "node:fs";
 import { State } from "./state.js";
 
 export async function commandMapForward(state: State){
