@@ -1,8 +1,10 @@
+import { describe } from "node:test";
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
 import { commandMapBack, commandMapForward } from "./command_map.js";
-import { commandExplore } from "./commandExplore.js";
+import { commandExplore } from "./command_explore.js";
 import { CLICommand } from "./state.js";
+import { commandCatch } from "./command_catch.js";
 
 export function getCommand(): Record<string, CLICommand> {
   return {
@@ -30,6 +32,11 @@ export function getCommand(): Record<string, CLICommand> {
       name: "explore <location_name>",
       description: "Explore a location",
       callback: commandExplore,
+    }, 
+    catch: {
+      name: "catch <pokemon_name>",
+      description: "Attempt to catch a pokemon",
+      callback: commandCatch,
     }
     // can add more commands...
   }

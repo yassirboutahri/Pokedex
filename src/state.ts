@@ -1,6 +1,7 @@
 import { createInterface, type Interface } from "node:readline";
 import { getCommand } from "./commands.js";
-import { PokeAPI } from "./pokeapi.js";
+import { PokeAPI, Pokemon } from "./pokeapi.js";
+import { Cache } from "./pokecach.js";
 
 
 export type CLICommand = {
@@ -15,6 +16,7 @@ export type State = {
     pokeApi: PokeAPI;
     nextLocationsURL: string, 
     prevLocationsURL:string, 
+    caughtPokemon: Record<string, Pokemon>;
 }
 
 export function initState(cacheInterval: number){
@@ -29,5 +31,6 @@ export function initState(cacheInterval: number){
       pokeApi: new PokeAPI(cacheInterval),
       nextLocationsURL: "",
       prevLocationsURL: "", 
+      caughtPokemon: {},
     }
 }
